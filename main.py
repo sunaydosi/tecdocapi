@@ -69,7 +69,8 @@ def autocare_tec_doc_match(input_df: pd.DataFrame, matching_df: pd.DataFrame):
     for _, row in input_df.iterrows():
         try:
             matching_rows = matching_df[
-                matching_df["MakeName"].str.contains(row["MakeName"], case=False, na=False)
+                (matching_df["MakeName"].str.lower() == str(row["MakeName"]).lower())
+              #  matching_df["MakeName"].str.contains(row["MakeName"], case=False, na=False)
                 & matching_df["ModelName"].str.contains(row["ModelName"], case=False, na=False)
                 & (row["YearID"] >= matching_df["From"])
                 & (row["YearID"] <= matching_df["To"])
